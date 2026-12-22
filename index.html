@@ -6,229 +6,899 @@
   <title>Daphne Lai — SCST 1133 Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+JP:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-navy: #111e38;
+      --bg-deep: #0b1426;
+      --card-blue: #1a2c4d;
+      --muted-blue: #2b4a6f;
+      --teal: #3b728c;
+      --slate: #7a9bb0;
+      --gold: #ead59e;
+      --paper: #f3efe4;
+      --ink: #14171e;
+      --text: #e8eef5;
+      --text-muted: #9eb3c7;
+      --line: rgba(234, 213, 158, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(59, 114, 140, 0.28), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(43, 74, 111, 0.35), transparent 45%),
+        linear-gradient(180deg, var(--bg-navy) 0%, #0e1930 55%, var(--bg-deep) 100%);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle 35mm film grain overlay */
+    .film-grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.7px, transparent 0.7px);
+      background-size: 3px 3px;
+    }
+
+    /* Starry night canvas */
+    #stars-canvas {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Vertical course code poster text on right margin */
+    .vertical-poster-code {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.38em;
+      color: rgba(234, 213, 158, 0.45);
+      z-index: 10;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Container */
+    .container {
+      width: min(1040px, calc(100% - 2.5rem));
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(17, 30, 56, 0.78);
+      border-bottom: 1px solid rgba(122, 155, 176, 0.18);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.95rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .nav-links a {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Hero section — personal photo at the top, other two below */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0.92;
+    }
+
+    /* Polaroid frame styling */
+    .polaroid {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 12px 12px 34px;
+      border-radius: 3px;
+      box-shadow:
+        0 18px 40px rgba(4, 9, 20, 0.55),
+        0 2px 6px rgba(0, 0, 0, 0.3);
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .polaroid:hover {
+      box-shadow:
+        0 24px 50px rgba(4, 9, 20, 0.65),
+        0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .polaroid-photo-wrap {
+      overflow: hidden;
+      background: #1d2d44;
+      position: relative;
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Cohesive Japanese blue film grade */
+      filter: contrast(0.96) saturate(0.82) brightness(0.96) sepia(0.08) hue-rotate(-6deg);
+      transition: transform 0.45s ease, filter 0.35s ease;
+    }
+
+    .polaroid:hover img {
+      transform: scale(1.03);
+      filter: contrast(1.0) saturate(0.92) brightness(1.0);
+    }
+
+    .polaroid-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 30, 56, 0.08) 0%,
+        rgba(59, 114, 140, 0.14) 100%
+      );
+      pointer-events: none;
+    }
+
+    .polaroid-caption {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      color: #344155;
+      letter-spacing: 0.06em;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    /* Main portrait polaroid at the very top */
+    .hero-portrait {
+      width: min(260px, 78vw);
+      transform: rotate(-1.5deg);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-portrait:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .hero-portrait .polaroid-photo-wrap {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Peeking cat SVG on the portrait frame */
+    .cat-peek {
+      position: absolute;
+      right: -28px;
+      bottom: 24px;
+      width: 56px;
+      height: 56px;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    .hero-title {
+      font-family: "Noto Serif Display", serif;
+      font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 0.55rem;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-role {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.88rem;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-bio {
+      max-width: 620px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg-deep);
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: #f4e3b5;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: rgba(43, 74, 111, 0.45);
+      color: var(--text);
+      border-color: rgba(122, 155, 176, 0.4);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Two outdoor photos directly below the personal photo & hero intro */
+    .film-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      width: min(680px, 100%);
+      margin: 0 auto 1rem;
+    }
+
+    .film-strip .polaroid-photo-wrap {
+      aspect-ratio: 4 / 3;
+    }
+
+    .film-strip .polaroid:first-child {
+      transform: rotate(-2.2deg);
+    }
+
+    .film-strip .polaroid:last-child {
+      transform: rotate(2.1deg);
+    }
+
+    .film-strip .polaroid:hover {
+      transform: rotate(0deg) translateY(-5px);
+    }
+
+    /* Generic Section */
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-title {
+      font-family: "Noto Serif Display", serif;
+      font-size: 1.85rem;
+      color: #fff;
+    }
+
+    .section-index {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: linear-gradient(160deg, rgba(26, 44, 77, 0.85), rgba(15, 27, 50, 0.9));
+      border: 1px solid rgba(122, 155, 176, 0.25);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(234, 213, 158, 0.55);
+    }
+
+    .project-tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .project-card h3 {
+      font-size: 1.18rem;
+      color: #fff;
+      margin-bottom: 0.65rem;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .project-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    .project-card.upcoming {
+      border-style: dashed;
+      background: rgba(17, 30, 56, 0.45);
+    }
+
+    /* Skills & Milestones */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-panel {
+      background: rgba(26, 44, 77, 0.65);
+      border: 1px solid rgba(122, 155, 176, 0.22);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .info-panel h3 {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .chip {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(59, 114, 140, 0.28);
+      border: 1px solid rgba(122, 155, 176, 0.35);
+      color: var(--text);
+    }
+
+    .milestone-item {
+      border-left: 2px solid var(--gold);
+      padding-left: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .milestone-item strong {
+      display: block;
+      color: #fff;
+      font-size: 0.98rem;
+    }
+
+    .milestone-item span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      background: rgba(11, 20, 38, 0.55);
+      border: 1px solid rgba(122, 155, 176, 0.22);
+      font-size: 0.88rem;
+    }
+
+    .contact-row a {
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .contact-row a:hover {
+      color: var(--gold);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid rgba(234, 213, 158, 0.45);
+      color: var(--gold);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: rgba(234, 213, 158, 0.14);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-form label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--slate);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid rgba(122, 155, 176, 0.32);
+      background: rgba(11, 20, 38, 0.68);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .contact-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 0 3rem;
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.76rem;
+      color: var(--slate);
+      border-top: 1px solid rgba(122, 155, 176, 0.14);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      .vertical-poster-code {
+        display: none;
+      }
+      .film-strip {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <!-- Subtle 35mm Film Grain Overlay -->
   <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+  <div class="vertical-poster-code" aria-hidden="true">SCST 1133</div>
 
-  <!-- Right-Margin Vertical Poster Course Code -->
-  <div class="vertical-code" aria-hidden="true">SCST 1133</div>
-
-  <!-- Navigation -->
-  <header class="navbar">
-    <a href="#top" class="brand">
-      <span class="star-dot">✦</span> DAPHNE LAI
-    </a>
-    <nav class="nav-links">
-      <a href="#about">About</a>
-      <a href="#projects">Coursework</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">DAPHNE LAI // SCST 1133</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#top">HOME</a>
+        <a href="#projects">REPORTS</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </div>
   </header>
 
   <main id="top" class="container">
-    <!-- Hero Section: Personal Photo on Top, Other Two Below -->
-    <section id="about" class="hero">
-      <div class="hero-top">
-        <!-- Personal Portrait at the very top -->
-        <div class="polaroid main-portrait">
-          <div class="photo-frame">
-            <img
-              src="Personal photo .jpg.jpg"
-              alt="Daphne Lai Portrait"
-              class="film-filter"
-            />
-          </div>
-          <p class="polaroid-caption">01 // daphne_lai.jpg</p>
-        </div>
+    <!-- Hero: Personal Photo at the Top -->
+    <section class="hero">
+      <div class="hero-meta">ISO 400 &nbsp;|&nbsp; SCST 1133 &nbsp;|&nbsp; UTM</div>
 
-        <div class="hero-text">
-          <p class="meta-tag">GITHUB PORTFOLIO // DATA ENGINEERING &bull; ISO 400 | 2026</p>
-          <h1 class="hero-title">Daphne Lai</h1>
-          <p class="hero-subtitle">Year 1 Data Engineering Student &bull; UTM</p>
-          <p class="hero-bio">
-            Hi everyone! I am a Year 1 student in Bachelor of Computer Science (Data Engineering)
-            at Universiti Teknologi Malaysia (UTM). Scroll through my portfolio to see my academic
-            journey in Data Engineering Ecosystem, SCST 1133!
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View SCST 1133 Log</a>
-            <a href="https://github.com/daphne-7ai" target="_blank" rel="noopener" class="btn btn-outline">GitHub Profile</a>
-          </div>
+      <div class="polaroid hero-portrait">
+        <div class="polaroid-photo-wrap">
+          <img src="Personal photo .jpg.jpg" alt="Portrait of Daphne Lai" />
         </div>
-      </div>
+        <div class="polaroid-caption">01 — Daphne Lai</div>
 
-      <!-- Two Outdoor Photos Directly Below -->
-      <div class="film-strip-wrapper">
-        <div class="polaroid strip-card tilt-left">
-          <div class="photo-frame landscape">
-            <img
-              src="image_6a0bba.jpg"
-              alt="Outdoor mountain view"
-              class="film-filter"
-            />
-          </div>
-          <p class="polaroid-caption">02 // mountain_mist.35mm</p>
-        </div>
-
-        <div class="polaroid strip-card tilt-right">
-          <div class="photo-frame landscape">
-            <img
-              src="image_6a0be0.jpg"
-              alt="Blue scarf by the mountain gorge"
-              class="film-filter"
-            />
-          </div>
-          <p class="polaroid-caption">03 // blue_gorge.35mm</p>
-        </div>
-
-        <!-- Subtle Black Cat Silhouette Accent -->
-        <svg class="peeking-cat" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10 56V26L14 6L26 20H38L50 6L54 26V56H10Z" fill="#0B111E"/>
-          <ellipse cx="24" cy="34" rx="5.5" ry="6.5" fill="#F2F4F8"/>
-          <ellipse cx="40" cy="34" rx="5.5" ry="6.5" fill="#F2F4F8"/>
-          <circle cx="25" cy="35" r="2.8" fill="#0B111E"/>
-          <circle cx="39" cy="35" r="2.8" fill="#0B111E"/>
-          <ellipse cx="32" cy="42" rx="2.5" ry="1.8" fill="#EAD59E"/>
+        <!-- Whimsical peeking black cat -->
+        <svg class="cat-peek" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M18 32 L26 10 L38 26 L48 26 L58 10 L66 32 C70 46 68 68 42 68 C16 68 14 46 18 32 Z" fill="#0d111a" />
+          <ellipse cx="32" cy="44" rx="7" ry="8" fill="#f3efe4" />
+          <ellipse cx="52" cy="44" rx="7" ry="8" fill="#f3efe4" />
+          <circle cx="33" cy="45" r="3.4" fill="#0d111a" />
+          <circle cx="51" cy="45" r="3.4" fill="#0d111a" />
         </svg>
       </div>
-    </section>
 
-    <!-- Projects / Coursework Section -->
-    <section id="projects" class="section">
-      <div class="section-header">
-        <p class="meta-tag">SCST 1133 // FILM ARCHIVE</p>
-        <h2 class="section-title">Coursework &amp; Industry Talks</h2>
+      <h1 class="hero-title">Daphne Lai <span>/ SCST 1133</span></h1>
+      <p class="hero-role">Year 1 Data Engineering Student • UTM</p>
+      <p class="hero-bio">
+        Hi everyone! I am a year 1 student in Bachelor of Computer Science (Data Engineering) at
+        Universiti Teknologi Malaysia (UTM). Scroll through my portfolio to see my academic journey
+        in Data Engineering Ecosystem, SCST 1133!
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Industry Talks</a>
+        <a href="#contact" class="btn btn-secondary">Contact Me</a>
       </div>
 
-      <div class="cards-grid">
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">FRAME 01</span>
-            <span class="badge-muted">Report PDF</span>
+      <!-- Other two photos directly below the personal photo -->
+      <div class="film-strip" aria-label="Travel film snapshots">
+        <figure class="polaroid">
+          <div class="polaroid-photo-wrap">
+            <img src="image_6a0bba.jpg" alt="Daphne standing by a misty mountain railing" />
           </div>
-          <h3>Industry Talk 1: Creative Thinking</h3>
-          <p>
-            Attended a talk by Dr. Zahari Othman exploring how structured creative thinking strengthens
-            problem-solving, accelerates learning, and sparks innovation in everyday university life.
-          </p>
+          <figcaption class="polaroid-caption">02 — misty ridge</figcaption>
+        </figure>
+
+        <figure class="polaroid">
+          <div class="polaroid-photo-wrap">
+            <img src="image_6a0be0.jpg" alt="Daphne wearing a blue striped scarf in the mountains" />
+          </div>
+          <figcaption class="polaroid-caption">03 — blue valley</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Coursework / Projects Section -->
+    <section id="projects">
+      <div class="section-header">
+        <h2 class="section-title">SCST 1133 Coursework</h2>
+        <span class="section-index">02 // INDUSTRY TALKS</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <span class="project-tag">Industry Talk 01</span>
+            <h3>Creative Thinking</h3>
+            <p>
+              Attended an industry talk by Dr. Zahari Othman exploring how creative thinking
+              strengthens problem-solving, learning habits, and everyday decision-making in tech
+              and daily life.
+            </p>
+          </div>
           <a
+            class="project-link"
             href="https://github.com/SCST1133-2026-fall/s3-g01/blob/main/Industry%20Talk%201%20Creative%20Thinking%20Report.pdf"
             target="_blank"
-            rel="noopener"
-            class="card-link"
+            rel="noopener noreferrer"
           >
-            Read Report &rarr;
+            Read Report (PDF) →
           </a>
         </article>
 
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">FRAME 02</span>
-            <span class="badge-muted">Report PDF</span>
+        <article class="project-card">
+          <div>
+            <span class="project-tag">Industry Talk 02</span>
+            <h3>From Business Problems to Data Solutions</h3>
+            <p>
+              Learned from Sir Muhammad Haziq of ORTech how organizations translate real-world
+              business challenges into structured, actionable data-driven solutions.
+            </p>
           </div>
-          <h3>Industry Talk 2: From Business Problems to Data Solutions</h3>
-          <p>
-            Learned from Sir Muhammad Haziq of OR Tech on translating real-world business challenges
-            into actionable, data-driven solutions across the data engineering lifecycle.
-          </p>
           <a
+            class="project-link"
             href="https://github.com/SCST1133-2026-fall/s3-g01/blob/main/Assignment%202/Industry%20Talk%202%20From%20Business%20Problems%20To%20Data%20Solutions.pdf"
             target="_blank"
-            rel="noopener"
-            class="card-link"
+            rel="noopener noreferrer"
           >
-            Read Report &rarr;
+            Read Report (PDF) →
           </a>
         </article>
 
-        <article class="card card-upcoming">
-          <div class="card-top">
-            <span class="badge">FRAME 03</span>
-            <span class="badge-muted">To Be Continued</span>
+        <article class="project-card upcoming">
+          <div>
+            <span class="project-tag">To Be Continued</span>
+            <h3>Next Frame Developing...</h3>
+            <p>
+              More SCST 1133 assignments, coursework reflections, and Data Engineering projects
+              will be added here throughout the semester.
+            </p>
           </div>
-          <h3>Upcoming SCST 1133 Project</h3>
-          <p>
-            More assignments, reflections, and data engineering projects will be added here as the semester progresses.
-          </p>
-          <span class="card-link muted">In Development...</span>
+          <span class="project-link" style="color: var(--slate); text-decoration: none;">
+            Coming soon
+          </span>
         </article>
       </div>
     </section>
 
-    <!-- Skills & Milestones Section -->
-    <section id="skills" class="section split-grid">
-      <div class="panel">
-        <p class="meta-tag">TECH STACK // 04</p>
-        <h2 class="section-title">Skills &amp; Tools</h2>
-        <div class="skill-group">
-          <h4>Languages</h4>
-          <div class="tags">
-            <span class="tag">HTML</span>
-            <span class="tag">C++</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Tools</h4>
-          <div class="tags">
-            <span class="tag">Git</span>
-            <span class="tag">GitHub</span>
-            <span class="tag">VS Code</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <h4>Currently Learning</h4>
-          <div class="tags">
-            <span class="tag tag-accent">GitHub Pages</span>
-            <span class="tag tag-accent">Web Development</span>
-          </div>
-        </div>
+    <!-- Skills & Milestones -->
+    <section id="skills">
+      <div class="section-header">
+        <h2 class="section-title">Skills &amp; Milestones</h2>
+        <span class="section-index">03 // TOOLKIT</span>
       </div>
 
-      <div class="panel">
-        <p class="meta-tag">TIMELINE // 05</p>
-        <h2 class="section-title">Education &amp; Milestones</h2>
-        <ul class="timeline">
-          <li>
-            <span class="timeline-year">2026</span>
-            <div>
-              <strong>HACKFINITY'26 Participant</strong>
-              <p>Collaborated and explored real-world problem solving in a competitive hackathon environment.</p>
-            </div>
-          </li>
-          <li>
-            <span class="timeline-year">2026</span>
-            <div>
-              <strong>Bachelor of Computer Science (Data Engineering)</strong>
-              <p>Year 1 Student at Universiti Teknologi Malaysia (UTM).</p>
-            </div>
-          </li>
-        </ul>
+      <div class="two-col">
+        <div class="info-panel">
+          <h3>Languages &amp; Tools</h3>
+          <div class="chip-list">
+            <span class="chip">HTML</span>
+            <span class="chip">C++</span>
+            <span class="chip">Git</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">VS Code</span>
+          </div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            Currently learning <strong style="color: var(--gold);">GitHub &amp; Web Development</strong>.
+          </p>
+        </div>
+
+        <div class="info-panel">
+          <h3>Education &amp; Milestones</h3>
+          <div class="milestone-item">
+            <strong>HACKFINITY'26 Participant</strong>
+            <span>Hackathon participation and collaborative problem-solving</span>
+          </div>
+          <div class="milestone-item">
+            <strong>Bachelor of Computer Science (Data Engineering)</strong>
+            <span>Year 1 • Universiti Teknologi Malaysia (UTM)</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Contact Me Section -->
-    <section id="contact" class="section contact-panel">
-      <div>
-        <p class="meta-tag">CONNECT // 06</p>
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="section-header">
         <h2 class="section-title">Contact Me</h2>
-        <p class="contact-desc">
-          Feel free to reach out for collaborations, SCST 1133 discussions, or to connect with me!
-        </p>
-        <div class="contact-links">
-          <a href="mailto:lai07@graduate.utm.my" class="btn btn-primary">lai07@graduate.utm.my</a>
-          <a href="https://www.linkedin.com/in/daphne-lai-211170443/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
-          <a href="https://github.com/daphne-7ai" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+        <span class="section-index">04 // CONNECT</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-panel">
+          <h3>Links &amp; Direct Contact</h3>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Feel free to reach out if you would like to connect, collaborate, or chat about Data
+            Engineering and web development.
+          </p>
+          <div class="contact-links">
+            <div class="contact-row">
+              <a href="mailto:lai07@graduate.utm.my">lai07@graduate.utm.my</a>
+              <button type="button" class="copy-btn" id="copy-email-btn">Copy</button>
+            </div>
+            <div class="contact-row">
+              <a href="https://github.com/daphne-7ai" target="_blank" rel="noopener noreferrer">
+                github.com/daphne-7ai
+              </a>
+            </div>
+            <div class="contact-row">
+              <a
+                href="https://www.linkedin.com/in/daphne-lai-211170443/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/in/daphne-lai-211170443
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-panel">
+          <h3>Send a Quick Message</h3>
+          <form class="contact-form" id="contact-form">
+            <div>
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" type="text" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label for="sender-email">Your Email</label>
+              <input id="sender-email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div>
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="align-self: flex-start;">
+              Open in Email App
+            </button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>&copy; 2026 Daphne Lai &bull; Blue Nostalgia / SCST 1133</p>
+  <footer>
+    <div class="container">
+      © 2026 Daphne Lai • SCST 1133 Data Engineering Ecosystem • UTM
+    </div>
   </footer>
-</body>
-</html>
+
+  <script>
+    // Subtle drifting starry sky canvas
+    (function () {
+      const canvas = document.getElementById("stars-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        stars = Array.from({ length: 70 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.3,
+          a: Math.random() * 0.65 + 0.2,
+          s: Math.random() * 0.15 + 0.03,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const star of stars) {
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(234, 213, 158, ${star.a})`;
+          ctx.fill();
+          star.y += star.s;
+          if (star.y > canvas.height) {
+            star.y = -2;
+            star.x = Math.random() * canvas.width;
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      draw();
+    })();
+
+    // Copy email button
+    document.getElementById("copy-email-btn").addEventListener("click", function () {
+      const btn = this;
+      navigator.clipboard.writeText("lai07@graduate.utm.my").then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1800);
+      });
+    });
+
+    // Contact form -> mailto
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementBy
