@@ -412,6 +412,10 @@ section {
   transform: rotate(-0.8deg);
 }
 
+.project-polaroid:nth-child(4) {
+  transform: rotate(0.9deg);
+}
+
 .project-polaroid:hover {
   transform: rotate(0deg) translateY(-6px);
   box-shadow:
@@ -435,7 +439,7 @@ section {
   pointer-events: none;
 }
 
-.project-polaroid:nth-child(2) .card-tape {
+.project-polaroid:nth-child(even) .card-tape {
   transform: translateX(-50%) rotate(1.8deg);
 }
 
@@ -456,7 +460,6 @@ section {
   height: 100%;
 }
 
-/* Optional: if you later want to drop in real photos instead of SVGs */
 .project-preview img {
   display: block;
   width: 100%;
