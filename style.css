@@ -443,7 +443,7 @@ section {
   transform: translateX(-50%) rotate(1.8deg);
 }
 
-/* Preview graphic frame inside the polaroid */
+/* Preview graphic / photo frame inside the polaroid */
 .project-preview {
   width: 100%;
   aspect-ratio: 16 / 9;
